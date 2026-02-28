@@ -1,0 +1,121 @@
+/* === Conteneur principal === */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* === HEADER de la timeline === */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  height: 52px;
+  background-color: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.headerLeft,
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.headerCenter {
+  display: flex;
+  align-items: center;
+}
+
+.currentDate {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-transform: capitalize;
+}
+
+/* === BODY : sidebar + zone scrollable côte à côte === */
+.body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Wrapper de la sidebar (scroll vertical synchronisé) */
+.sidebarWrapper {
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* === ZONE SCROLLABLE (le track) === */
+.scrollContainer {
+  flex: 1;
+  overflow: scroll;    /* scroll programmatique (scrollLeft + scrollTop via JS) */
+  cursor: grab;
+  position: relative;
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: auto;
+  /* Cacher les scrollbars tout en gardant le scroll fonctionnel */
+  scrollbar-width: none;           /* Firefox */
+  -ms-overflow-style: none;        /* IE/Edge */
+}
+.scrollContainer::-webkit-scrollbar {
+  display: none;                   /* Chrome/Safari */
+}
+
+/* === LE TRACK (le long ruban) === */
+.track {
+  position: relative;
+  /* Clipper les lignes verticales (200vh) pour que le scroll
+     ne dépasse pas la hauteur réelle des rangées */
+  overflow: hidden;
+  /* Motif de points en fond (comme Google Calendar) */
+  background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* === Lignes de séparation des rangées === */
+.rowLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--color-border);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* === Anciens styles conservés pour compatibilité === */
+.iconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.iconBtn:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.zoomLabel {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  min-width: 50px;
+  text-align: center;
+}
+
+/* Bouton Constantes actif */
+.vitalsActive {
+  border-color: var(--color-accent) !important;
+  background-color: color-mix(in srgb, var(--color-accent) 10%, transparent) !important;
+  color: var(--color-accent) !important;
+}

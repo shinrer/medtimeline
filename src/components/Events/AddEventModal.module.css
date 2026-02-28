@@ -1,0 +1,462 @@
+/* === En-tête de la modal === */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--color-text-primary);
+}
+
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+}
+
+.closeBtn:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+/* === Formulaire === */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.field input,
+.field textarea {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-family: var(--font-family);
+  transition: border-color var(--transition-fast);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+/* === Pastille de couleur (réutilisée partout) === */
+.categoryDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* === Étape 1 : Grille des groupes === */
+.groupGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.groupBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.groupBtn:hover {
+  border-color: var(--cat-color);
+  background-color: var(--color-bg-tertiary);
+}
+
+.groupCount {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  background-color: var(--color-bg-tertiary);
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+}
+
+/* === Étape 2 : Liste des sous-catégories === */
+.subcategoryPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.backBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border: none;
+  background: none;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  align-self: flex-start;
+}
+
+.backBtn:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.subcategoryList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.subcategoryBtn {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.subcategoryBtn:hover {
+  border-color: var(--cat-color);
+  background-color: var(--color-bg-tertiary);
+}
+
+.subcategoryActive {
+  border-color: var(--cat-color);
+  background-color: color-mix(in srgb, var(--cat-color) 10%, transparent);
+  font-weight: 600;
+}
+
+/* === Résumé de la catégorie choisie === */
+.categorySelected {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--cat-color);
+  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--cat-color) 6%, transparent);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  cursor: default;
+  text-align: left;
+}
+
+.categorySelectedText {
+  flex: 1;
+  font-weight: 500;
+}
+
+.categoryChange {
+  font-size: 12px;
+  color: var(--color-accent);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.categoryChange:hover {
+  text-decoration: underline;
+}
+
+/* === Toggle de statut (Prévu / Accompli) === */
+.statusToggle {
+  display: flex;
+  gap: 8px;
+}
+
+.statusBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.statusBtn:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+/* Prévu actif → style bleu/gris */
+.statusBtn.statusActive[data-status="planned"] {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* Accompli actif → style vert */
+.statusBtn.statusActive[data-status="done"] {
+  border-color: #16a34a;
+  background-color: #f0fdf4;
+  color: #16a34a;
+  font-weight: 600;
+}
+
+/* === Pièces jointes === */
+.attachmentList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fileInputHidden {
+  display: none;
+}
+
+.uploadZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.uploadZone:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-accent);
+}
+
+.uploadText {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.uploadHint {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+/* === Boutons d'action === */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.actionsSpacer {
+  flex: 1;
+}
+
+/* Bouton supprimer (mode édition) */
+.deleteBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: none;
+  color: #ef4444;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.deleteBtn:hover {
+  background-color: #fef2f2;
+  border-color: #ef4444;
+}
+
+/* === Formulaires HTML === */
+
+/* Liste des formulaires associés */
+.formList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Chip d'un formulaire associé */
+.formChip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  transition: all var(--transition-fast);
+}
+
+.formChip:hover {
+  border-color: var(--color-accent);
+}
+
+.formChipIcon {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.formChipName {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.formChipOpen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  color: var(--color-accent);
+  transition: all var(--transition-fast);
+}
+
+.formChipOpen:hover {
+  background-color: #eff6ff;
+}
+
+.formChipRemove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  transition: all var(--transition-fast);
+}
+
+.formChipRemove:hover {
+  background-color: #fef2f2;
+  color: #ef4444;
+}
+
+/* Wrapper pour chip + résumé */
+.formChipWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Résumé synthétique sous le chip */
+.formSummary {
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background-color: var(--color-bg-tertiary);
+}
+
+.formSummaryLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+
+.formSummaryText {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: var(--font-family);
+  margin: 0;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+/* Quand il y a un résumé, arrondir seulement le haut du chip */
+.formChipWrapper:has(.formSummary) .formChip {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+/* Bouton "Ajouter un formulaire" */
+.addFormBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.addFormBtn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background-color: var(--color-bg-tertiary);
+}

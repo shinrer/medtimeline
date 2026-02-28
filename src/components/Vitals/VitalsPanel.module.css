@@ -1,0 +1,399 @@
+/* === Panneau latéral Constantes === */
+
+.panel {
+  width: 380px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-secondary);
+  border-left: 1px solid var(--color-border);
+  overflow: hidden;
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { width: 0; opacity: 0; }
+  to { width: 380px; opacity: 1; }
+}
+
+/* === Header === */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.closeBtn:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+/* === Contenu scrollable === */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+/* === État vide === */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+  gap: 8px;
+}
+
+.emptyIcon {
+  opacity: 0.3;
+  margin-bottom: 8px;
+}
+
+.emptyHint {
+  font-size: 12px;
+  max-width: 260px;
+  line-height: 1.5;
+}
+
+/* === Sélecteur de constantes === */
+.selector {
+  margin-bottom: 16px;
+}
+
+.selectAllBtn {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-accent);
+  cursor: pointer;
+  margin-bottom: 8px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.selectAllBtn:hover {
+  background-color: var(--color-bg-tertiary);
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-primary);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.chip:hover {
+  border-color: var(--chip-color);
+}
+
+.chipActive {
+  border-color: var(--chip-color);
+  background-color: color-mix(in srgb, var(--chip-color) 8%, transparent);
+  color: var(--color-text-primary);
+}
+
+.chipDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--chip-color);
+  opacity: 0.4;
+}
+
+.chipActive .chipDot {
+  opacity: 1;
+}
+
+.chipCount {
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  background-color: var(--color-bg-tertiary);
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  min-width: 16px;
+  text-align: center;
+}
+
+/* === Graphiques === */
+.charts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chartCard {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  overflow: hidden;
+}
+
+.chartHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.chartHeader:hover {
+  background-color: var(--color-bg-tertiary);
+}
+
+.chartDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chartLabel {
+  flex: 1;
+}
+
+.chartUnit {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  font-weight: 400;
+}
+
+.chartLastValue {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-left: auto;
+}
+
+.chartBody {
+  padding: 8px 8px 4px;
+  border-top: 1px solid var(--color-border);
+}
+
+.chartStats {
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 0 4px;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+/* === Valeur unique (pas de courbe) === */
+.singleValue {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px 12px;
+}
+
+.singleValueNum {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.singleValueUnit {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.singleValueDate {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  margin-left: 8px;
+}
+
+/* === Tooltip === */
+.tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.tooltipDate {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+.tooltipValue {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.tooltipSpread {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  border-top: 1px solid var(--color-border);
+  padding-top: 3px;
+  margin-top: 2px;
+}
+
+/* === Chip pastille double (paires) === */
+.chipDotPair {
+  display: flex;
+  gap: 2px;
+}
+
+.chipDotPair span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+.chipActive .chipDotPair span {
+  opacity: 1;
+}
+
+/* Pastille double dans le header du graphique */
+.chartDotPairInline {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.chartDotPairInline span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* Dernière valeur paire (ex: 14/8) */
+.chartLastValuePair {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pairSlash {
+  color: var(--color-text-tertiary);
+  font-weight: 400;
+  margin: 0 1px;
+}
+
+/* === Valeur unique pour paire === */
+.pairSingleValue {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 12px;
+  align-items: center;
+}
+
+.pairValueRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pairLabel {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  min-width: 80px;
+  text-align: right;
+}
+
+.pairNum {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.pairSpreadBadge {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  background-color: var(--color-bg-tertiary);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-top: 4px;
+}
+
+/* === Stats pour paire === */
+.pairStats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px 6px;
+}
+
+.pairStatRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.pairStatDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pairStatLabel {
+  flex: 1;
+  font-weight: 500;
+}
+
+.pairStatSpread {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  text-align: center;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-border);
+  margin-top: 2px;
+}

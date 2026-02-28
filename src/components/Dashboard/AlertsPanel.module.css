@@ -1,0 +1,236 @@
+/* ===========================================
+   ALERTS PANEL — Styles (vue compacte groupée)
+   =========================================== */
+
+.panel {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.header:hover {
+  background-color: var(--color-bg-tertiary);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bellIcon {
+  color: var(--color-warning);
+}
+
+.headerTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.headerCount {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+/* Badges sévérité header */
+.severityCounts {
+  display: flex;
+  gap: 4px;
+  margin-left: 4px;
+}
+
+.severityBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+}
+
+.badgeCritical { background-color: #ef4444; }
+.badgeWarning  { background-color: #f59e0b; }
+
+/* ── Contenu ── */
+.content {
+  padding: 0 20px 14px;
+}
+
+/* ── Liste patients groupés ── */
+.patientList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.patientGroup {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* Ligne résumé patient */
+.patientRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.patientExpandBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+  transition: color var(--transition-fast);
+}
+
+.patientExpandBtn:hover {
+  color: var(--color-text-primary);
+}
+
+.patientInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.patientInfo:hover {
+  background-color: var(--color-bg-tertiary);
+}
+
+.patientName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.patientBadges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.countBadgeCritical,
+.countBadgeWarning {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.countBadgeCritical { color: #ef4444; }
+.countBadgeWarning  { color: #f59e0b; }
+
+.patientGoIcon {
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.patientInfo:hover .patientGoIcon {
+  opacity: 1;
+}
+
+/* ── Détail des alertes (déplié) ── */
+.alertDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0 8px 32px;
+}
+
+.alertDetailItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--alert-bg);
+  border-left: 2px solid var(--alert-border);
+}
+
+.alertDetailText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.alertDetailTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alertDetailDesc {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  line-height: 1.3;
+}
+
+.alertSeverityDot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* ── Bouton "Voir plus" ── */
+.showMoreBtn {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-top: 8px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-accent);
+  background: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.showMoreBtn:hover {
+  background-color: var(--color-bg-tertiary);
+}

@@ -1,0 +1,109 @@
+/* === Conteneur principal === */
+.container {
+  padding: 12px 8px 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+}
+
+/* === Zone du track === */
+.track {
+  position: relative;
+  height: 60px;
+  margin: 0 16px;
+}
+
+/* Ligne horizontale de base */
+.line {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+/* === Repères (ticks) === */
+.tick {
+  position: absolute;
+  top: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tickLine {
+  width: 1px;
+  height: 12px;
+  background-color: var(--color-border);
+}
+
+.tickLabel {
+  font-size: 9px;
+  color: var(--color-text-tertiary);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+/* Tick spécial pour T0 (caché car le marqueur T0 est affiché séparément) */
+.tickT0 {
+  display: none;
+}
+
+/* === Marqueur T0 === */
+.t0Marker {
+  position: absolute;
+  top: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.t0Line {
+  width: 2px;
+  height: 30px;
+  background-color: var(--color-accent);
+  border-radius: 1px;
+}
+
+.t0Label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-top: 2px;
+}
+
+/* === Pastilles d'événements === */
+.eventDot {
+  position: absolute;
+  top: 20px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  cursor: default;
+  z-index: 3;
+  border: 2px solid var(--color-bg-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.eventDot:hover {
+  transform: translateX(-50%) scale(1.4);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+}
+
+/* Tige reliant le dot à la ligne */
+.eventStem {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 8px;
+  transform: translateX(-50%);
+  opacity: 0.4;
+}

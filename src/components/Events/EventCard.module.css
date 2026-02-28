@@ -1,0 +1,137 @@
+/* === Carte événement sur la timeline === */
+.card {
+  position: absolute;
+  /* top est défini inline via la prop (rangée du groupe) */
+  display: flex;
+  align-items: stretch;
+  min-width: 120px;
+  max-width: 200px;
+  background-color: #1e293b;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast), opacity var(--transition-fast);
+  z-index: 2;
+  /* Centrer la carte sur sa date (décaler de la moitié de la largeur min) */
+  transform: translateX(-60px);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateX(-60px) translateY(-2px);
+  z-index: 10;
+}
+
+/* La couleur de bordure et le style (solid/dashed) sont
+   définis inline par EventCard.jsx selon le statut :
+   vert=done, bleu=futur, jaune=retard, rouge=critique */
+
+/* === En cours de déplacement (drag & drop) === */
+.dragging {
+  z-index: 100;
+  opacity: 0.9;
+  box-shadow: var(--shadow-lg, 0 10px 25px rgba(0,0,0,0.15));
+  cursor: grabbing;
+  /* Désactiver la transition pour un suivi fluide du curseur */
+  transition: none;
+  /* Léger scale pour feedback visuel */
+  transform: translateX(-60px) scale(1.05);
+}
+
+.dragging:hover {
+  /* Annuler le hover normal pendant le drag */
+  transform: translateX(-60px) scale(1.05);
+}
+
+/* Icône de catégorie à gauche */
+.iconBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  min-width: 30px;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  flex-shrink: 0;
+}
+
+/* Contenu texte */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.category {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Ligne de badges (statut + pièces jointes) */
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1px;
+}
+
+/* Badge "Prévu" */
+.plannedBadge {
+  font-size: 10px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Badge "Récurrence" pour les événements récurrents */
+.recurrenceBadge {
+  font-size: 10px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Badge pièce jointe (trombone + nombre) */
+.attachmentBadge {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+/* Bouton de validation rapide (check) */
+.validateBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  min-width: 24px;
+  border: none;
+  background: none;
+  color: #94a3b8;
+  cursor: pointer;
+  border-left: 1px dashed rgba(148, 163, 184, 0.3);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  transition: all var(--transition-fast);
+}
+
+.validateBtn:hover {
+  background-color: rgba(22, 163, 106, 0.2);
+  color: #16a34a;
+}

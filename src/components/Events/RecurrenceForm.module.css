@@ -1,0 +1,159 @@
+/* === Conteneur principal === */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+/* === Sélecteur de type (boutons en ligne) === */
+.typeRow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.typeBtn {
+  padding: 7px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.typeBtn:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.typeBtnActive {
+  border-color: var(--color-accent);
+  background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* === Section détails (intervalle + fin) === */
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+}
+
+/* === Ligne intervalle : "Tous les [N] [unité]" === */
+.intervalRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intervalLabel {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.intervalInput {
+  width: 60px;
+  padding: 6px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  font-family: var(--font-family);
+}
+
+.intervalInput:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.intervalUnit {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+/* === Section condition de fin === */
+.endSection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.endLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.endOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.endOption input[type="radio"] {
+  accent-color: var(--color-accent);
+  margin: 0;
+}
+
+/* Input date pour "jusqu'au" */
+.endDateInput {
+  padding: 4px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-family: var(--font-family);
+}
+
+.endDateInput:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+/* Input nombre pour "après N occurrences" */
+.endCountInput {
+  width: 55px;
+  padding: 4px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  font-family: var(--font-family);
+}
+
+.endCountInput:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
